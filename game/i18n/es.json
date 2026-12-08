@@ -1,0 +1,38 @@
+{
+ "pause": "Pausa",
+ "resume": "Seguir",
+ "restart": "Jugar otra vez",
+ "sound": "Sonido",
+ "mute": "Silenciar",
+ "gateLocked": "Compuerta fija",
+ "gateMoving": "Compuerta moviéndose",
+ "lateSwitch": "",
+ "missed": "",
+ "title": "La banda de La Unión",
+ "subtitle": "Manda cada caja a su contenedor antes de la raya.",
+ "goal": "Clasifica bien {target} cajas del Tianguis Digital.",
+ "score": "{good}/{target} bien · Caja {shown}/{total}",
+ "card": "",
+ "cutLow": "🔓 abierto",
+ "cutMid": "$0 · 🔒 cerrado",
+ "cutHigh": "$$ · 🔒 cerrado",
+ "firstSorted": "",
+ "sorted": "",
+ "wrongBin": "",
+ "won": "¡El Tianguis Digital quedó listo!",
+ "lost": "Faltaron cajas bien clasificadas",
+ "wonReason": "Los negocios de La Unión recibieron sus programas.",
+ "lostReason": "Revisen el candado, no el precio, y vuelvan a intentarlo.",
+ "finalScore": "{good} de {total} cajas bien clasificadas",
+ "prompts": [
+  "LibreOffice: candado abierto. Toca LIBRE.",
+  "Gratis pero con candado cerrado. Toca GRATIS, NO LIBRE."
+ ],
+ "gateReady": "¡La banda arranca en {seconds} s!",
+ "controls": {
+  "bin-1": "LIBRE",
+  "bin-2": "GRATIS, NO LIBRE",
+  "bin-3": "DE PAGO, PRIVATIVO",
+  "wait": "Dejar pasar"
+ }
+}

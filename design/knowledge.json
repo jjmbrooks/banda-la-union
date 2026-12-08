@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "skill",
+      "statement": "Sort apples by diameter and give the diverter time to settle before each apple arrives.",
+      "misconception": "Choose a bin for a different diameter or let the wrong gate stay in place as the fruit crosses.",
+      "source": "https://www.ams.usda.gov/sites/default/files/media/Apples_for_Processing_Inspection_Instructions%5B1%5D.pdf#page=10",
+      "accuracy": "simplified",
+      "boundary": "simplified",
+      "boundaryNote": "A simulated sorter uses three local bin sizes and discrete gate travel. The linked agricultural source verifies sizing by measured diameter and threshold comparisons. Commercial grade criteria and tolerances are outside the model.",
+      "verification": "The same fruit resolves differently when the active gate does not match the bin interval at the split. The lower boundary of each interval is inclusive.",
+      "dependsOn": []
+    }
+  ]
+}

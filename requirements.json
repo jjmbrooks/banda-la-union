@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "frozen": true,
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "template",
+      "text": "The named first action succeeds on seed 1.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "bin-1"
+        ],
+        "expect": "st === \"playing\" && s.turn === 1 && s.good === 1"
+      }
+    }
+  ]
+}

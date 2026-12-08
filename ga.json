@@ -1,0 +1,268 @@
+{
+  "id": "banda-la-union",
+  "title": "La banda de La Unión",
+  "version": "0.1.0",
+  "pipeline": 2,
+  "genre": "Conveyor sorting (realtime threshold sort)",
+  "engine": "realtime",
+  "entry": "game/index.html",
+  "workflow": "timing-arcade",
+  "domain": "software libre vs privativo: gratis no es lo mismo que libre",
+  "knowledgeGoal": "Clasificar programas por precio y por libertad (¿puedo ver, cambiar y compartir el código?): libre, gratis no libre, de pago privativo.",
+  "minutes": 4,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "catalogue": {
+    "setting": "tianguis-digital-la-union",
+    "era": "contemporary",
+    "coreVerb": "sort",
+    "layout": "overhead-belt-and-fork",
+    "paletteFamily": "flat-vector"
+  },
+  "look": {
+    "style": "motion-graphics",
+    "dimension": "2d",
+    "stylisation": "Layered fields, working villages and clear illustrated roads.",
+    "camera": "Overhead orchard sorter with a moving belt, a mechanical gate and three receiving bins.",
+    "palette": [
+      "#fbf4da",
+      "#fff8e2",
+      "#163346",
+      "#3a6357",
+      "#fff7dc",
+      "#ad402c",
+      "#387664",
+      "#5699ac",
+      "#173449",
+      "#d0dfb3"
+    ],
+    "conceit": "orchard apple sizing"
+  },
+  "art": {
+    "line": "gen"
+  },
+  "style": {
+    "pack": "flat-vector"
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "opening-bin-1",
+        "seed": 1,
+        "prefix": [],
+        "action": "bin-1"
+      },
+      {
+        "id": "opening-bin-2",
+        "seed": 1,
+        "prefix": [],
+        "action": "bin-2"
+      },
+      {
+        "id": "opening-bin-3",
+        "seed": 1,
+        "prefix": [],
+        "action": "bin-3"
+      }
+    ]
+  },
+  "onboarding": {
+    "firstAction": "bin-1"
+  },
+  "firstlook": {
+    "zh-CN": {
+      "about": [
+        "果园苹果分拣",
+        "苹果分拣",
+        "分拣苹果",
+        "按大小分拣苹果",
+        "果园分拣苹果",
+        "苹果大小分拣",
+        "按尺寸分拣苹果",
+        "果园里的苹果分拣"
+      ],
+      "goal": [
+        "把 11 个苹果分进正确的筐。",
+        "把 11 个苹果放进正确的筐",
+        "分拣 11 个苹果",
+        "正确分拣 11 个苹果",
+        "将 11 个苹果分进正确的筐",
+        "按大小把苹果分进正确的筐"
+      ],
+      "firstAction": [
+        "点 1 号筐。",
+        "1 号筐",
+        "高亮的 1 号筐"
+      ],
+      "nextAction": [
+        "点 2 号筐。",
+        "2 号筐",
+        "高亮的 2 号筐"
+      ],
+      "confirmed": [
+        "小苹果滚进了 1 号筐。",
+        "小苹果进了 1 号筐",
+        "小苹果已经滚进 1 号筐",
+        "苹果滚进了 1 号筐",
+        "小苹果被分进了 1 号筐",
+        "小苹果被分到 1 号筐",
+        "第一个苹果滚进了 1 号筐",
+        "小苹果已进入 1 号筐"
+      ]
+    },
+    "en": {
+      "about": [
+        "La banda de La Unión",
+        "Orchard Apple Sort",
+        "Apple sorting",
+        "Sorting apples",
+        "Sorting orchard apples",
+        "Sorting apples by size",
+        "Sorting orchard apples by size",
+        "Sorting apples into bins"
+      ],
+      "goal": [
+        "Sort 11 apples into the right bins.",
+        "Sort 11 apples",
+        "Sort 11 apples correctly",
+        "Sort apples into the right bins",
+        "Sort 11 apples by size",
+        "Get 11 apples into the right bins",
+        "Sort 11 apples into the right bins before they cross the stripe"
+      ],
+      "firstAction": [
+        "Tap Bin 1.",
+        "Bin 1",
+        "highlighted Bin 1",
+        "the Bin 1 button"
+      ],
+      "nextAction": [
+        "Tap Bin 2.",
+        "Bin 2",
+        "highlighted Bin 2",
+        "the Bin 2 button"
+      ],
+      "confirmed": [
+        "The small apple rolled into Bin 1.",
+        "The small apple went into Bin 1",
+        "A small apple rolled into Bin 1",
+        "The first apple went into Bin 1",
+        "The apple rolled into Bin 1",
+        "The small apple was sorted into Bin 1"
+      ]
+    }
+  },
+  "i18n": {
+    "default": "zh-CN",
+    "locales": [
+      "zh-CN",
+      "en"
+    ],
+    "dir": "game/i18n",
+    "viewports": {
+      "phone": {
+        "width": 390,
+        "height": 844,
+        "dpr": 3
+      }
+    }
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "properties": {
+        "round": {
+          "type": "integer"
+        },
+        "good": {
+          "type": "integer"
+        },
+        "bad": {
+          "type": "integer"
+        },
+        "target": {
+          "type": "integer"
+        },
+        "size": {
+          "type": "integer"
+        },
+        "remaining": {
+          "type": "integer"
+        },
+        "travel": {
+          "type": "integer"
+        },
+        "command": {
+          "type": "integer"
+        },
+        "gate": {
+          "type": "integer"
+        },
+        "settle": {
+          "type": "integer"
+        },
+        "warmup": {
+          "type": "integer"
+        }
+      }
+    },
+    "actionSpace": {
+      "bin-1": {},
+      "bin-2": {},
+      "bin-3": {},
+      "wait": {}
+    },
+    "seats": {
+      "mode": "turn",
+      "ids": [
+        "player"
+      ]
+    },
+    "tasks": {
+      "difficulties": [
+        0,
+        1,
+        2
+      ],
+      "defaultDifficulty": 2,
+      "scenarios": [
+        "solo"
+      ],
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 700000,
+          "to": 709999
+        }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "timed-size-sorting",
+        "description": "Sort apples by diameter and give the diverter time to settle before each apple arrives.",
+        "eval": {
+          "split": "heldout",
+          "scenario": "solo",
+          "metrics": [
+            "success",
+            "score"
+          ]
+        },
+        "leakCheck": "Mutate future arrivals and the private generator while preserving the current work and legal actions."
+      }
+    ]
+  }
+}

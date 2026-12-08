@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>La banda de La Unión</title>
+  <link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
+  <link rel="stylesheet" href="fixture.css">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="banda.css">
+</head>
+<body>
+  <main data-ga-world data-ga-art-stage id="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div id="scenery"></div>
+    <div id="objects"></div>
+    <header id="mast">
+      <div id="settings" data-ga-hud>
+        <button type="button" class="ga-button setting" data-ga-locale-switch id="locale"></button>
+        <button type="button" class="ga-button setting" id="sound"></button>
+        <button type="button" class="ga-button setting" data-ga-ui="pause" id="pause"></button>
+      </div>
+      <h1 data-ga-copy="title"></h1>
+      <p class="subtitle" data-ga-copy="subtitle"></p>
+      <p class="goal" data-ga-goal></p>
+      <div id="stats" data-ga-hud="critical"></div>
+    </header>
+    <div id="news" class="ga-toast" data-ga-feedback aria-live="polite"></div>
+    <section id="ready" class="ga-menu" data-ga-run-ready role="dialog" aria-modal="true" aria-labelledby="ready-title" hidden>
+      <div class="seal" aria-hidden="true"></div>
+      <h2 id="ready-title" data-ga-copy="title"></h2>
+      <p class="goal" data-ga-goal></p>
+      <p id="rules">Toquen el contenedor antes de que la caja cruce la raya. Fíjense en el precio y en el candado.</p>
+      <label class="nombres" for="nombres">Nombre(s)</label>
+      <input type="text" id="nombres" maxlength="40" autocomplete="off" placeholder="Ana y Luis">
+      <p class="nota">La tarjeta se crea en este celular: el nombre no se envía a ningún lado.</p>
+      <button type="button" class="ga-button" data-primary data-ga-ui="start" id="start"></button>
+    </section>
+    <section id="end" class="ga-menu" hidden>
+      <div class="seal" aria-hidden="true"></div>
+      <h2></h2>
+      <p data-ga-cause></p>
+      <p class="recap"></p>
+      <div id="tally"></div>
+      <div class="ticket">
+        <h3>Ticket de salida</h3>
+        <p>«Software libre se diferencia de open source en <span class="blank"></span>. Un negocio de La Unión podría usarlo para <span class="blank"></span>.»</p>
+        <button type="button" class="ga-button" id="btn-model">¿Ya lo escribieron? Ver modelo</button>
+        <p class="modelo" id="model" hidden>«…en que habla de la libertad de las personas; para llevar sus cuentas con Calc».</p>
+        <p><b>Para el 11/01:</b> ¿Qué problema de tu colonia resolverías con un programa libre?</p>
+      </div>
+      <img id="cardimg" alt="Tarjeta de logro con el nombre y el puntaje" hidden>
+      <div class="share-row" id="share-row" hidden>
+        <button type="button" class="ga-button" id="btn-share" hidden>Compartir por WhatsApp</button>
+        <button type="button" class="ga-button" id="btn-dl">Descargar imagen</button>
+      </div>
+      <p class="nota" id="share-note">La tarjeta se crea en este celular: el nombre no se envía a ningún lado.</p>
+      <button type="button" class="ga-button" data-primary data-ga-ui="restart" id="restart"></button>
+      <button type="button" class="ga-button" data-ga-ui="reset" id="end-reset" hidden></button>
+    </section>
+    <section id="menu" class="ga-menu" hidden>
+      <h2></h2>
+      <button type="button" class="ga-button" data-ga-ui="resume" id="resume"></button>
+      <button type="button" class="ga-button" data-ga-ui="reset" id="reset"></button>
+    </section>
+  </main>
+  <script src="ga-kernel.js"></script>
+  <script src="rules.js"></script>
+  <script type="module" src="runtime.js"></script>
+</body>
+</html>

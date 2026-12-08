@@ -1,0 +1,39 @@
+{
+  "switchLanguage": "Chinese",
+  "pause": "Pause",
+  "resume": "Resume",
+  "restart": "Play again",
+  "sound": "Sound",
+  "mute": "Mute",
+  "title": "La banda de La Unión",
+  "goal": "Sort 11 apples into the right bins.",
+  "score": "{good}/{target} sorted · Apple {shown}/{total}",
+  "size": "Ø {size} mm",
+  "cutLow": "< {low} mm",
+  "cutMid": "{low}–{last} mm",
+  "cutHigh": "≥ {high} mm",
+  "firstSorted": "The small apple rolled into Bin 1.",
+  "sorted": "Apple sorted.",
+  "missed": "The gate stayed shut.",
+  "wrongBin": "Wrong size for that bin.",
+  "won": "Crates ready",
+  "lost": "Crates short",
+  "wonReason": "The bins have enough apples in the right sizes.",
+  "lostReason": "Too few apples reached the right bins.",
+  "finalScore": "{good}/{target} apples sorted",
+  "controls": {
+    "bin-1": "Bin 1",
+    "bin-2": "Bin 2",
+    "bin-3": "Bin 3",
+    "wait": "Let roll"
+  },
+  "prompts": [
+    "Tap Bin 1.",
+    "Tap Bin 2."
+  ],
+  "subtitle": "Choose a bin before the apple crosses the stripe.",
+  "gateLocked": "Gate locked",
+  "gateMoving": "Gate moving",
+  "lateSwitch": "Too late. The gate stayed in place.",
+  "gateReady": "Pick a bin · Belt starts in {seconds}s"
+}
