@@ -1,6 +1,8 @@
 import settings from './art-settings.js';
 import tokens from './style-pack/tokens.mjs';
 import { PROGRAMS } from './programs.js';
+const KNOWN = /LibreOffice|Firefox|GNU\/Linux|VLC|GIMP|App de mensajes/;
+const hideLockNow = (state) => state.round >= config.rounds * 2 / 3 && KNOWN.test(PROGRAMS[state.size]?.name ?? '');
 
 // One renderer serves every theme of the conveyor template. The theme picks the item
 // (apple, mail, bag), the bin (crate, hamper, cart), the render mode (vector, pixel,
@@ -206,6 +208,8 @@ function text(value, x, y, role, color, stroke) {
   const weight = tokens.type.weight;
   let size = TYPE_BODY;
   if (role === 'small') { c.font = `${weight} ${TYPE_SMALL}px ${font}`; size = TYPE_SMALL; }
+  else if (role === 'boxname') { c.font = `700 15px ${font}`; size = 15; }
+  else if (role === 'boxsmall') { c.font = `700 12px ${font}`; size = 12; }
   else if (role === 'label') { c.font = `${weight} ${TYPE_LABEL}px ${font}`; size = TYPE_LABEL; }
   else if (role === 'title') { c.font = `${weight} ${TYPE_TITLE}px ${font}`; size = TYPE_TITLE; }
   else c.font = `${weight} ${TYPE_BODY}px ${font}`;
@@ -218,6 +222,26 @@ function text(value, x, y, role, color, stroke) {
 const hash = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 const ease = (u) => u * u * (3 - 2 * u);
 
+// Cajas pequeñas (tolva, montones, cajas caídas): solo caja, precio y candado, sin nombre.
+function plainBox(x, y, size, unit, squash, seed, flag) {
+  const p = PROGRAMS[size] ?? { price: 'GRATIS', open: true };
+  const boxes = ['#f4d35e', '#9ad1d4', '#f5b5a2', '#b8d8a8', '#d7c4f0'];
+  const w = unit * 2.4, h = unit * 1.75;
+  c.save(); c.translate(x, y); c.scale(squash, 1 / squash);
+  box(-w / 2, -h / 2, w, h, boxes[Math.floor(hash(seed + size) * boxes.length)], unit * .2);
+  line([[-w / 2, -h * .12], [w / 2, -h * .12]], palette.ink + '55', 2);
+  box(-w * .46, -h * .44, w * .44, h * .36, p.price === 'GRATIS' ? '#ffffff' : '#1F3A5F', 3, palette.ink, 1.6);
+  text(p.price === 'GRATIS' ? '$0' : '$$', -w * .24, -h * .25, 'boxsmall', p.price === 'GRATIS' ? '#1F3A5F' : '#ffffff');
+  const lx = w * .22, ly = h * .12, lw = unit * .8, lh = unit * .62;
+  c.beginPath();
+  if (p.open) c.arc(lx - lw * .55, ly - lh * .5, lw * .3, Math.PI, 0); else c.arc(lx, ly - lh * .5, lw * .3, Math.PI, 0);
+  c.strokeStyle = palette.ink; c.lineWidth = 3.2; c.stroke();
+  box(lx - lw / 2, ly - lh * .5, lw, lh, p.open ? '#7bc47f' : '#e07a5f', 3, palette.ink, 2);
+  if (flag) { line([[-unit * .35, -unit * .35], [unit * .35, unit * .35]], palette.danger, 4); line([[unit * .35, -unit * .35], [-unit * .35, unit * .35]], palette.danger, 4); }
+  c.restore();
+  return h / 2;
+}
+
 // ---------- items ----------
 function itemScale(size) {
   if (art.item === 'program') return 1;
@@ -226,30 +250,40 @@ function itemScale(size) {
   return size / config.cuts[1];
 }
 // Returns the drawn half-height so callers can rest items on surfaces.
-function item(x, y, size, unit, squash = 1, seed = 0, flag = 0) {
+function item(x, y, size, unit, squash = 1, seed = 0, flag = 0, noLock = false, big = false) {
+  if (art.item === 'program' && !big) return plainBox(x, y, size, unit, squash, seed, flag);
   const k = itemScale(size);
   c.save();
   c.translate(x, y);
   c.scale(squash, 1 / squash);
   let half;
   if (art.item === 'program') {
-    const p = PROGRAMS[size] ?? { price: 'GRATIS', open: true };
+    const p = PROGRAMS[size] ?? { price: 'GRATIS', open: true, name: '' };
+    const lines = (p.short ?? p.name).split('\n');
     const boxes = ['#f4d35e', '#9ad1d4', '#f5b5a2', '#b8d8a8', '#d7c4f0'];
-    const w = unit * 2.4, h = unit * 1.75;
+    const fs = big ? 16 : Math.max(9, unit * .6);
+    c.font = `700 ${fs}px ${font}`;
+    const tw = Math.max(...lines.map((l) => c.measureText(l).width));
+    const w = Math.max(unit * (big ? 5.4 : 2.4), big ? tw + 16 : 0), h = unit * (big ? 3.1 : 1.9);
     half = h / 2;
     box(-w / 2, -h / 2, w, h, boxes[Math.floor(hash(seed + size) * boxes.length)], unit * .2);
-    line([[-w / 2, -h * .12], [w / 2, -h * .12]], palette.ink + '55', 2);
+    // etiqueta con el nombre del programa, grande y con contraste
+    const lh = fs * 1.15, labelH = lines.length * lh + 6, labelTop = h / 2 - labelH - 3;
+    box(-w / 2 + 4, labelTop, w - 8, labelH, '#ffffff', 4, '#1F3A5F', 2);
+    lines.forEach((l, i) => text(l, 0, labelTop + 3 + lh * (i + .5), 'boxname', '#1F3A5F'));
     // etiqueta de precio
-    box(-w * .46, -h * .44, w * .44, h * .36, p.price === 'GRATIS' ? '#ffffff' : '#1F3A5F', 3, palette.ink, 1.6);
-    text(p.price === 'GRATIS' ? '$0' : '$$', -w * .24, -h * .25, 'small', p.price === 'GRATIS' ? '#1F3A5F' : '#ffffff');
-    // candado: abierto (código se puede ver) o cerrado
-    const lx = w * .22, ly = h * .12, lw = unit * .8, lh = unit * .62;
-    c.beginPath();
-    if (p.open) c.arc(lx - lw * .55, ly - lh * .5, lw * .3, Math.PI, 0);
-    else c.arc(lx, ly - lh * .5, lw * .3, Math.PI, 0);
-    c.strokeStyle = palette.ink; c.lineWidth = 3.2; c.stroke();
-    box(lx - lw / 2, ly - lh * .5, lw, lh, p.open ? '#7bc47f' : '#e07a5f', 3, palette.ink, 2);
-    if (p.order) ellipse(-w * .3, h * .2, unit * .3, unit * .3, '#f2b84b', palette.ink, 2);
+    box(-w / 2 + 5, -h / 2 + 4, 26, 17, p.price === 'GRATIS' ? '#ffffff' : '#1F3A5F', 3, '#1F3A5F', 1.6);
+    text(p.price === 'GRATIS' ? '$0' : '$$', -w / 2 + 18, -h / 2 + 12.5, 'boxsmall', p.price === 'GRATIS' ? '#1F3A5F' : '#ffffff');
+    // candado: abierto (código se puede ver) o cerrado. Se oculta al final para programas conocidos.
+    if (!noLock) {
+      const lw = 15, lh2 = 12, lx = w / 2 - 5 - lw / 2, ly = -h / 2 + 4 + lh2 / 2 + 5;
+      c.beginPath();
+      if (p.open) c.arc(lx - lw * .55, ly - lh2 * .5, lw * .3, Math.PI, 0);
+      else c.arc(lx, ly - lh2 * .5, lw * .3, Math.PI, 0);
+      c.strokeStyle = '#1F3A5F'; c.lineWidth = 2.4; c.stroke();
+      box(lx - lw / 2, ly - lh2 * .5, lw, lh2, p.open ? '#7bc47f' : '#e07a5f', 2, '#1F3A5F', 1.6);
+    }
+    if (p.order) ellipse(0, -h / 2 + 12, unit * .26, unit * .26, '#f2b84b', '#1F3A5F', 2);
   } else if (art.item === 'letter') {
     const w = unit * 2.3 * k, h = w * .6;
     const depth = unit * (.12 + .75 * Math.max(0, Math.log10(size / 100)) / Math.log10(high / 100 || 2));
@@ -639,7 +673,7 @@ export function paint({ state, status, layout, time, age, result, history = [], 
   const { end } = belt(g, state, time);
   chutes(g, state, pending, time);
   const unit = g.unit;
-  const surface = (size) => g.beltY - g.beltH * .55 - (art.item === 'letter' ? unit * .45 : art.item === 'bag' ? unit * .85 * itemScale(size) + unit * .2 : unit * itemScale(size) * .92);
+  const surface = (size) => g.beltY - g.beltH * .55 - (art.item === 'program' ? unit * 3.1 / 2 : art.item === 'letter' ? unit * .45 : art.item === 'bag' ? unit * .85 * itemScale(size) + unit * .2 : unit * itemScale(size) * .92);
   const landed = (entry, k) => k < history.length - 1 || !result || age >= LAND || !motion || status !== 'playing';
   const settled = history.filter(landed);
   for (let i = 0; i < 3; i++) bin(g, i, settled.filter((entry) => entry.routed === i), state, time);
@@ -652,10 +686,17 @@ export function paint({ state, status, layout, time, age, result, history = [], 
   if (playing) {
     const waiting = state.round < 2 || state.warmup;
     const t = waiting ? 0 : Math.max(0, Math.min(1, (state.travel - state.remaining + fraction) / state.travel));
-    const from = waiting ? g.gx * (g.phone ? .3 : .38) : g.x0;
-    const x = from + (end - unit * .6 - from) * t;
+    const from = waiting ? g.gx * (g.phone ? .3 : .38) : g.unit * 2.9;
+    let x = from + (end - unit * .6 - from) * t;
+    if (art.item === 'program') {
+      // La caja con nombre es ancha: que no se salga por la izquierda.
+      const pr = PROGRAMS[state.size] ?? {};
+      c.font = `700 16px ${font}`;
+      const tw = Math.max(...(pr.short ?? pr.name ?? '').split('\n').map((l) => c.measureText(l).width));
+      x = Math.max(x, g.gx * (g.phone ? .2 : .27) + Math.max(unit * 5.4, tw + 16) / 2 + 4);
+    }
     const wobble = motion ? Math.sin(time * 9) * .02 : 0;
-    item(x, surface(state.size), state.size, unit, 1 + wobble, state.round);
+    item(x, surface(state.size), state.size, unit, 1 + wobble, state.round, 0, hideLockNow(state), true);
   }
   hopper(g, time, motion, state.round >= config.rounds / 2);
   if (result && history.length && playing && motion && age < LAND) {
@@ -667,7 +708,7 @@ export function paint({ state, status, layout, time, age, result, history = [], 
       ellipse(p.x, p.y, unit * 1.9, unit * 1.9, null, palette.surface, 5);
       c.restore();
     }
-    item(p.x, p.y, last.size, age < SLIDE ? unit : unit * (1 - .38 * Math.min(1, (age - SLIDE) / 200)), p.squash, last.seed, 0);
+    item(p.x, p.y, last.size, age < SLIDE ? unit : unit * (1 - .38 * Math.min(1, (age - SLIDE) / 200)), p.squash, last.seed, 0, false, true);
   }
   if (result && playing) {
     const ix = result.routed;

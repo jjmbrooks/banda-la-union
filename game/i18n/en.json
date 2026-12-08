@@ -5,7 +5,7 @@
   "restart": "Play again",
   "sound": "Sound",
   "mute": "Mute",
-  "title": "La banda de La Unión",
+  "title": "Fábrica de Software",
   "goal": "Sort 11 apples into the right bins.",
   "score": "{good}/{target} sorted · Apple {shown}/{total}",
   "size": "Ø {size} mm",

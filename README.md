@@ -1,6 +1,6 @@
-# La banda de La Unión
+# Fábrica de Software
 
-Juego de clasificación en tiempo real para **Cultura Digital I** (prepa, 1.er año). Se juega en el celular, en parejas.
+Juego de clasificación en tiempo real para **Cultura Digital I** (prepa, 1.er año). Se juega en el celular, de forma individual (o en equipo, si el docente lo indica).
 
 **Jugar:** https://jjmbrooks.github.io/banda-la-union/
 

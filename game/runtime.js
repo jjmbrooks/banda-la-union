@@ -31,6 +31,7 @@ let shownSize = null;
 const log = [];
 const stats = { streak: 0, best: 0, libre: 0, orders: 0 };
 let endShown = false;
+let newsTimer = 0;
 let layout;
 const roles = ['sky', 'surface', 'ink', 'accent', 'on-accent', 'danger', 'success', 'mid', 'night', 'ground'];
 const palette = Object.fromEntries(roles.map((key) => [key,
@@ -127,6 +128,7 @@ function updateHud() {
   const said = state.notice && result ? feedback(result.size, result.routed, result.ok, state.notice === 'lateSwitch') : '';
   text('#news', said);
   show('#news', playing && Boolean(said));
+  if (playing && said) { clearTimeout(newsTimer); newsTimer = setTimeout(() => { $('#news').hidden = true; }, 1900); }
   const news = $('#news');
   if (openingConfirmed) news.dataset.gaConfirmed = presentation.opening[0];
   else delete news.dataset.gaConfirmed;
@@ -167,6 +169,7 @@ engine.on((event, move) => {
     result = null;
     pending = null;
     log.length = 0;
+    if (document.documentElement.dataset.gaState === 'ready') { const nameInput = document.querySelector('#nombres'); if (nameInput) nameInput.value = ''; }
     Object.assign(stats, { streak: 0, best: 0, libre: 0, orders: 0 });
     shownSize = engine.S.size ?? null;
     return;
@@ -185,10 +188,12 @@ engine.on((event, move) => {
   if (sound && engine.S.notice) playCue(game.status() === 'won' ? 'won' : engine.S.ok ? 'good' : 'miss');
 });
 
+// «Jugar otra vez» vuelve a la pantalla de nombre (vacía): el celular pasa de jugador en jugador.
 function restart() {
-  game.reset(seed);
+  const nameInput = document.querySelector('#nombres'); if (nameInput) nameInput.value = '';
+  const back = document.querySelector('#end-reset');
+  if (back) back.click(); else game.reset(seed);
   draw();
-  $('#objects [data-primary]')?.focus();
 }
 
 function frame(now) {
@@ -221,13 +226,16 @@ function programCard(state, point) {
   el.style.top = point[1] + 'px';
   el.innerHTML = (p.order ? '<span class="pedido">🛒 ' + p.order + '</span>' : '') +
     '<b class="nombre"></b><span class="fila"><span class="precio ' + (p.price === 'GRATIS' ? 'gratis' : 'pago') + '">' +
-    (p.price === 'GRATIS' ? '$0 GRATIS' : '$$ DE PAGO') + '</span><span class="candado ' + (p.open ? 'abierto' : 'cerrado') + '">' +
-    (p.open ? '🔓 Código: se puede ver' : '🔒 Código: cerrado') + '</span></span>' +
+    (p.price === 'GRATIS' ? '$0 GRATIS' : '$$ DE PAGO') + '</span>' + (hideLock(state) ? '' : '<span class="candado ' + (p.open ? 'abierto' : 'cerrado') + '">' +
+    (p.open ? '🔓 Código: se puede ver' : '🔒 Código: cerrado') + '</span>') + '</span>' +
     (p.accent ? '<span class="acento">' + p.accent + '</span>' : '') +
     (stats.streak >= 3 ? '<span class="racha">🔥 Racha ' + stats.streak + '</span>' : '');
   el.querySelector('.nombre').textContent = p.name;
   $('#scenery').append(el);
 }
+// Último tercio de la banda: los programas conocidos esconden el candado para que se recuerde el concepto.
+const KNOWN = /LibreOffice|Firefox|GNU\/Linux|VLC|GIMP|App de mensajes/;
+const hideLock = (state) => state.round >= config.rounds * 2 / 3 && KNOWN.test(PROGRAMS[state.size]?.name ?? '');
 function freedoms() {
   const names = ['Usar', 'Estudiar', 'Compartir', 'Mejorar'];
   const lit = Math.min(4, Math.floor(stats.libre / 2));
@@ -258,6 +266,7 @@ $('#sound').onclick = () => {
 };
 $('#restart').onclick = restart;
 document.addEventListener('keydown', (event) => {
+  if (event.target.closest?.('input, select, textarea')) return;
   if (!event.repeat && Object.hasOwn(presentation.keys, event.key)) {
     event.preventDefault();
     apply(presentation.keys[event.key]);

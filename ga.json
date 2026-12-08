@@ -1,6 +1,6 @@
 {
   "id": "banda-la-union",
-  "title": "La banda de La Unión",
+  "title": "Fábrica de Software",
   "version": "0.1.0",
   "pipeline": 2,
   "genre": "Conveyor sorting (realtime threshold sort)",
@@ -114,7 +114,7 @@
     },
     "en": {
       "about": [
-        "La banda de La Unión",
+        "Fábrica de Software",
         "Orchard Apple Sort",
         "Apple sorting",
         "Sorting apples",

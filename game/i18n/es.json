@@ -8,7 +8,7 @@
  "gateMoving": "Compuerta moviéndose",
  "lateSwitch": "",
  "missed": "",
- "title": "La banda de La Unión",
+ "title": "Fábrica de Software",
  "subtitle": "Manda cada caja a su contenedor antes de la raya.",
  "goal": "Clasifica bien {target} cajas del Tianguis Digital.",
  "score": "{good}/{target} bien · Caja {shown}/{total}",
@@ -22,7 +22,7 @@
  "won": "¡El Tianguis Digital quedó listo!",
  "lost": "Faltaron cajas bien clasificadas",
  "wonReason": "Los negocios de La Unión recibieron sus programas.",
- "lostReason": "Revisen el candado, no el precio, y vuelvan a intentarlo.",
+ "lostReason": "Revisa el candado, no el precio, y vuelve a intentarlo.",
  "finalScore": "{good} cajas bien clasificadas",
  "prompts": [
   "LibreOffice: candado abierto. Toca LIBRE.",

@@ -260,7 +260,7 @@
         first: 'Start with Enter or Space.', second: 'Press Esc to pause or resume.',
         start: 'Start', pause: 'Pause', heading: 'Paused', resume: 'Resume', reset: 'Restart', endReset: 'Back to start' },
       es: { title: 'Listos para jugar', goal: 'Sigan las indicaciones del juego.',
-        first: 'Toquen el contenedor antes de que la caja cruce la raya.', second: 'Fíjense en el precio y en el candado.',
+        first: 'Toca el contenedor antes de que la caja cruce la raya.', second: 'Fíjate en el precio y en el candado.',
         start: '¡A jugar!', pause: 'Pausa', heading: 'En pausa', resume: 'Seguir', reset: 'Reiniciar', endReset: 'Volver al inicio' },
       zh: { title: '准备开始', goal: '跟随游戏提示完成目标。',
         first: '按回车键或空格键开始。', second: '按 Esc 暂停或继续。',
@@ -292,7 +292,8 @@
       const state = root.dataset.gaState;
       const control = event.target.closest?.(allowed);
       let action;
-      if (event.type === 'keydown' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const typing = Boolean(event.target.closest?.('input, select, textarea'));
+      if (event.type === 'keydown' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
         if (event.key === 'Escape' && state === 'playing') action = () => setState('paused');
         if (event.key === 'Escape' && state === 'paused') action = play;
         if (event.key.toLowerCase() === 'r' && state === 'paused') action = () => reset.click();
@@ -305,7 +306,8 @@
         if (!event.repeat) action();
       } else if (state === 'ready' || state === 'paused') {
         // Keep native menu navigation available while blocking gameplay listeners.
-        const menuField = state === 'paused' && event.target.closest?.('input, select, label') && menu.contains(event.target);
+        // Campos de texto de los menús (p. ej. «Nombre(s)»): dejar el toque y la escritura nativos.
+        const menuField = event.target.closest?.('input, select, textarea, label') && (menu.contains(event.target) || ready.contains(event.target));
         if (menuField) return;
         if (event.type === 'keydown' || !control) {
           if (!control && event.key !== 'Tab') event.preventDefault();

@@ -50,3 +50,23 @@
 }
 :root { --ga-success: #2e6b47; }
 #objects .fixture { max-inline-size: 29vw; }
+/* Retroalimentación: franja delgada y semitransparente justo debajo del letrero, sin tapar la ficha, la caja ni los contenedores, y sin bloquear toques. */
+#news {
+  top: 262px !important; bottom: auto !important; left: 50% !important; translate: -50% 0 !important;
+  width: calc(100vw - 16px) !important; max-width: 440px !important;
+  font-size: 16px !important; line-height: 1.2; padding: 4px 10px !important;
+  background: rgba(255, 255, 255, 0.86) !important; border-radius: 10px !important;
+  box-shadow: none !important; pointer-events: none !important;
+}
+#news[data-tone="danger"] { background: rgba(255, 241, 236, 0.88) !important; }
+/* Campo de nombre: encima de todo y con toque propio. */
+#ready input#nombres { position: relative; z-index: 30; pointer-events: auto; touch-action: manipulation; font-size: 18px; -webkit-user-select: text; user-select: text; }
+/* Teléfonos bajos: el panel de inicio no tapa sus propios botones. */
+#stage:not([data-status="playing"]) .programa { display: none !important; }
+#ready .seal { display: none; }
+#ready h2 { font-size: 30px; }
+#ready { top: 48% !important; }
+.annotation.prompt { display: none !important; }
+
+#news { transition: none; }
+#news[hidden] { display: none !important; }

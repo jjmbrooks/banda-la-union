@@ -1,22 +1,20 @@
 // Nombre(s), ticket de salida y tarjeta para compartir. Todo se queda en este celular.
 const $ = (s) => document.querySelector(s);
-const NAME_KEY = 'bandaLaUnion.nombres';
-const DEFAULT_NAME = 'Pareja del Tianguis';
+// El celular pasa de pareja en pareja: el nombre no se guarda nunca.
+const DEFAULT_NAME = 'Jugador del Tianguis';
 let cardBlob = null, last = null;
 const clean = (v) => String(v || '').replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
 export const playerName = () => clean($('#nombres')?.value) || DEFAULT_NAME;
 
 export function setupShare() {
   const input = $('#nombres');
-  try { input.value = clean(localStorage.getItem(NAME_KEY)); } catch (e) {}
-  const save = () => { try { localStorage.setItem(NAME_KEY, clean(input.value)); } catch (e) {} };
-  input.addEventListener('change', save);
-  $('#start').addEventListener('click', save);
+  try { localStorage.removeItem('bandaLaUnion.nombres'); } catch (e) {}
+  input.value = '';
   $('#btn-model').onclick = () => { $('#model').hidden = !$('#model').hidden; };
   $('#btn-share').onclick = async () => {
     if (!cardBlob) return;
     const file = new File([cardBlob], 'logro-banda-la-union.png', { type: 'image/png' });
-    try { await navigator.share({ files: [file], title: 'La banda de La Unión', text: `¡${playerName()} clasificó ${last.good} cajas en el Tianguis Digital!` }); }
+    try { await navigator.share({ files: [file], title: 'Fábrica de Software', text: `¡${playerName()} clasificó ${last.good} cajas en el Tianguis Digital!` }); }
     catch (e) { if (e && e.name !== 'AbortError') $('#share-note').textContent = 'No se pudo compartir; usen «Descargar imagen».'; }
   };
   $('#btn-dl').onclick = () => {
@@ -55,7 +53,7 @@ async function makeCard({ good, total, status, best, libre, orders }) {
   const cols = ['#e07a5f', '#ffffff', '#f2b84b', '#ffffff', '#5699ac', '#ffffff', '#81b29a', '#ffffff'];
   cols.forEach((col, i) => { c.fillStyle = col; c.fillRect(i * W / 8, 0, W / 8 + 1, 70); });
   c.fillStyle = '#1F3A5F'; c.fillRect(0, 70, W, 230);
-  c.textAlign = 'center'; c.fillStyle = '#ffffff'; c.font = F(78); c.fillText('La banda de La Unión', W / 2, 180);
+  c.textAlign = 'center'; c.fillStyle = '#ffffff'; c.font = F(78); c.fillText('Fábrica de Software', W / 2, 180);
   c.font = F(38); c.fillStyle = '#cfe3f5'; c.fillText('Tianguis Digital · Software libre', W / 2, 250);
   const nick = playerName();
   let ns = 60; c.font = F(ns);
