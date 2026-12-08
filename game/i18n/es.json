@@ -23,7 +23,7 @@
  "lost": "Faltaron cajas bien clasificadas",
  "wonReason": "Los negocios de La Unión recibieron sus programas.",
  "lostReason": "Revisen el candado, no el precio, y vuelvan a intentarlo.",
- "finalScore": "{good} de {total} cajas bien clasificadas",
+ "finalScore": "{good} cajas bien clasificadas",
  "prompts": [
   "LibreOffice: candado abierto. Toca LIBRE.",
   "Gratis pero con candado cerrado. Toca GRATIS, NO LIBRE."

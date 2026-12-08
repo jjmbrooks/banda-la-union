@@ -43,3 +43,8 @@
 .share-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .share-row .ga-button, #btn-model { min-height: 48px; font-size: 16px; }
 #news { border-radius: 14px !important; width: calc(100vw - 24px); max-width: 420px !important; box-sizing: border-box; padding: 8px 12px; aspect-ratio: auto !important; }
+.programa { translate: -50% 0; gap: 4px; padding: 6px 10px; }
+@media (max-width: 679px) {
+  #stage[data-status="playing"] #mast .goal { display: none; }
+  .annotation.readout[data-readout="gateMoving"], .annotation.readout[data-readout="gateLocked"] { display: none; }
+}

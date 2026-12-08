@@ -161,7 +161,7 @@ export function readouts(state, positions, layout, pending) {
   const seconds = Math.ceil(state.warmup * config.tickMs / 1000);
   const gatePoint = g.phone ? [g.w * .73, g.beltY - g.beltH - 30] : [g.gx + g.w * .11, g.beltY - g.beltH - 34];
   return [
-    { key: 'card', values: state, point: g.phone ? [g.w * .5, g.h * .265] : [g.gx, g.h * .27] },
+    { key: 'card', values: state, point: g.phone ? [g.w * .5, 150] : [g.gx, g.h * .2] },
     ...(gateLabel ? [{ key: gateLabel, values: { seconds }, point: gatePoint }] : []),
     ...[0, 1, 2].map((i) => ({
       key: ['cutLow', 'cutMid', 'cutHigh'][i],
