@@ -62,7 +62,7 @@
 /* Campo de nombre: encima de todo y con toque propio. */
 #ready input#nombres { position: relative; z-index: 30; pointer-events: auto; touch-action: manipulation; font-size: 18px; -webkit-user-select: text; user-select: text; }
 /* Teléfonos bajos: el panel de inicio no tapa sus propios botones. */
-#stage:not([data-status="playing"]) .programa { display: none !important; }
+html:not([data-ga-state="playing"]) .programa, html:not([data-ga-state="playing"]) .libertades { display: none !important; }
 #ready .seal { display: none; }
 #ready h2 { font-size: 30px; }
 #ready { top: 48% !important; }
