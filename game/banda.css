@@ -48,3 +48,5 @@
   #stage[data-status="playing"] #mast .goal { display: none; }
   .annotation.readout[data-readout="gateMoving"], .annotation.readout[data-readout="gateLocked"] { display: none; }
 }
+:root { --ga-success: #2e6b47; }
+#objects .fixture { max-inline-size: 29vw; }
